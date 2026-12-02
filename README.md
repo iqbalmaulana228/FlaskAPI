@@ -1,48 +1,57 @@
-# REST API Project
+# REST API Examples
 
-This project contains a REST API implemented in JavaScript using Node.js and Express. The API provides endpoints for managing items and serving random country names.
+Dua REST API kecil berbasis Node.js dan Express: pengelolaan item berbasis file JSON dan daftar data negara contoh.
 
-## Setup Instructions
+## Requirements
 
-### Prerequisites
-- Ensure that Node.js is installed on your system. If not, download and install it from [nodejs.org](https://nodejs.org/).
+- Node.js
+- npm
 
-### Installation
-1. Navigate to the `RestAPI` directory:
-   ```bash
-   cd RestAPI
-   ```
+## Install
 
-2. Install the required dependencies:
-   ```bash
-   npm install express cors
-   ```
+Jalankan dari root repository:
 
-### Running the Server
-- To run the item management API:
-  ```bash
-  node app.js
-  ```
+```bash
+npm install
+```
 
-- To run the country names API:
-  ```bash
-  node server.js
-  ```
+## Run the item API
 
-### API Endpoints
-- **Item Management API (`app.js`):**
-  - `GET /items`: Retrieve all items.
-  - `GET /items/:id`: Retrieve a specific item by ID.
-  - `POST /items`: Create a new item.
-  - `PUT /items/:id`: Update an existing item by ID.
-  - `DELETE /items/:id`: Delete an item by ID.
+```bash
+node app.js
+```
 
-- **Country Names API (`server.js`):**
-  - `GET /countries`: Retrieve a list of random country names and their unique characteristics.
+Default URL: `http://localhost:5000/items`.
 
-### Testing the API
-- Use a tool like Postman or your web browser to test the endpoints.
-- Access the endpoints at `http://localhost:5000/items` or `http://localhost:5000/countries`.
+| Method | Endpoint | Action |
+|---|---|---|
+| GET | `/items` | List seluruh item |
+| GET | `/items/:id` | Ambil item berdasarkan ID |
+| POST | `/items` | Tambah item |
+| PUT | `/items/:id` | Perbarui item |
+| DELETE | `/items/:id` | Hapus item |
 
-## Notes
-- Ensure that both servers are running on different ports if you are testing them simultaneously.
+Data item dibaca dan ditulis ke `data.json`.
+
+## Run the countries API
+
+`server.js` menyediakan endpoint `GET /countries`. Kedua file server menggunakan port default 5000, jadi jalankan salah satunya pada satu waktu atau tentukan port berbeda.
+
+PowerShell:
+
+```powershell
+$env:PORT=5001
+node server.js
+```
+
+macOS / Linux:
+
+```bash
+PORT=5001 node server.js
+```
+
+Countries API kemudian tersedia di `http://localhost:5001/countries`.
+
+## Scope
+
+Ini adalah contoh API pembelajaran dengan data lokal. Endpoint belum dilengkapi autentikasi atau otorisasi untuk penggunaan produksi.
